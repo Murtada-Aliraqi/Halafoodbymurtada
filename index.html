@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>مطعم هلا فود</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{margin:0;font-family:Arial;background:#000;color:#fff}
+header{padding:15px;border-bottom:1px solid #333;font-size:22px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:15px;padding:15px}
+.box{background:#FFD700;color:#000;padding:20px;border-radius:12px;text-align:center;font-weight:bold;cursor:pointer}
+.page{display:none;padding:15px}
+.item{display:flex;justify-content:space-between;align-items:center;background:#111;padding:10px;margin-bottom:10px;border-radius:10px}
+.add{background:#FFD700;border:none;width:35px;height:35px;border-radius:50%;font-size:20px;cursor:pointer}
+.back{background:#FFD700;border:none;padding:8px 15px;border-radius:20px;margin-bottom:10px}
+.cart-btn{position:fixed;bottom:15px;right:15px;background:#FFD700;color:#000;padding:12px 20px;border-radius:30px;font-weight:bold}
+.call-btn{position:fixed;bottom:15px;left:15px;background:#777;color:#fff;padding:12px 20px;border-radius:30px;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header>مطعم هلا فود</header>
+
+<div id="home" class="grid">
+<div class="box" onclick="openPage('shawarmaC')">🌯 شاورما دجاج</div>
+<div class="box" onclick="openPage('shawarmaM')">🌯🥩 شاورما لحم</div>
+<div class="box" onclick="openPage('burger')">🍔 برجر</div>
+<div class="box" onclick="openPage('sand')">🥪 سندويتشات</div>
+<div class="box" onclick="openPage('pizza')">🍕 بيتزا</div>
+<div class="box" onclick="openPage('lahm')">🫓 لحم بعجين</div>
+<div class="box" onclick="openPage('man')">🫓 المناقيش</div>
+<div class="box" onclick="openPage('plates')">🍽 اطباق</div>
+<div class="box" onclick="openPage('kent')">🍗 كنتاكي</div>
+<div class="box" onclick="openPage('rizo')">🍚 ريزو</div>
+<div class="box" onclick="openPage('salad')">🥗 سلطات</div>
+<div class="box" onclick="openPage('apps')">🍲 المقبلات</div>
+<div class="box" onclick="openPage('sauce')">🥫 الصوصات</div>
+<div class="box" onclick="openPage('drink')">🥤 المشروبات</div>
+</div>
+
+<!-- شاورما دجاج -->
+<div id="shawarmaC" class="page"><button class="back" onclick="goHome()">رجوع</button>
+<div class="item">شاورما صاج دجاج 2500<button class="add" onclick="add('شاورما صاج دجاج',2500)">+</button></div>
+<div class="item">سندويتش شاورما 2500<button class="add" onclick="add('سندويتش شاورما',2500)">+</button></div>
+<div class="item">شاورما ساندويتش اكسترا 3000<button class="add" onclick="add('شاورما ساندويتش اكسترا',3000)">+</button></div>
+<div class="item">وجبة شاورما دجاج 3500<button class="add" onclick="add('وجبة شاورما دجاج',3500)">+</button></div>
+<div class="item">وجبه شاورما صاج 10 قطع 6000<button class="add" onclick="add('وجبه شاورما صاج 10 قطع',6000)">+</button></div>
+<div class="item">وجبة شاورما صاج عائلي 25 قطعه 13000<button class="add" onclick="add('وجبة شاورما صاج عائلي',13000)">+</button></div>
+<div class="item">شاورما بانيه 5000<button class="add" onclick="add('شاورما بانيه',5000)">+</button></div>
+<div class="item">حمص بالشاورما 6000<button class="add" onclick="add('حمص بالشاورما',6000)">+</button></div>
+<div class="item">طبق شاورما ماريا 5000<button class="add" onclick="add('طبق شاورما ماريا',5000)">+</button></div>
+<div class="item">ربع كيلو شاورما 7000<button class="add" onclick="add('ربع كيلو شاورما',7000)">+</button></div>
+<div class="item">نصف كيلو شاورما 13000<button class="add" onclick="add('نصف كيلو شاورما',13000)">+</button></div>
+<div class="item">كيلو شاورما 25000<button class="add" onclick="add('كيلو شاورما',25000)">+</button></div>
+</div>
+
+<!-- شاورما لحم -->
+<div id="shawarmaM" class="page"><button class="back" onclick="goHome()">رجوع</button>
+<div class="item">صاج لحم 4500<button class="add" onclick="add('صاج لحم',4500)">+</button></div>
+<div class="item">ساندويتش لحم 5000<button class="add" onclick="add('ساندويتش لحم',5000)">+</button></div>
+<div class="item">وجبة شاورما لحم عراقي 5500<button class="add" onclick="add('وجبة شاورما لحم عراقي',5500)">+</button></div>
+<div class="item">وجبة شاورما لحم 10 قطع 10000<button class="add" onclick="add('وجبة شاورما لحم 10 قطع',10000)">+</button></div>
+<div class="item">شاورما لحم عائلي 20 قطعه 18000<button class="add" onclick="add('شاورما لحم عائلي',18000)">+</button></div>
+<div class="item">حمص باللحم 12000<button class="add" onclick="add('حمص باللحم',12000)">+</button></div>
+<div class="item">ربع كيلو لحم 13000<button class="add" onclick="add('ربع كيلو لحم',13000)">+</button></div>
+<div class="item">نصف كيلو لحم 25000<button class="add" onclick="add('نصف كيلو لحم',25000)">+</button></div>
+<div class="item">كيلو لحم 45000<button class="add" onclick="add('كيلو لحم',45000)">+</button></div>
+</div>
+
+<!-- برجر -->
+<div id="burger" class="page"><button class="back" onclick="goHome()">رجوع</button>
+<div class="item">بركر دجاج 3000<button class="add" onclick="add('بركر دجاج',3000)">+</button></div>
+<div class="item">برجر دجاج بالجبن 3500<button class="add" onclick="add('برجر دجاج بالجبن',3500)">+</button></div>
+<div class="item">بركر لحم 4000<button class="add" onclick="add('بركر لحم',4000)">+</button></div>
+<div class="item">بركر لحم بالجبن 4500<button class="add" onclick="add('بركر لحم بالجبن',4500)">+</button></div>
+<div class="item">وجبة بركر دجاج 5000<button class="add" onclick="add('وجبة بركر دجاج',5000)">+</button></div>
+<div class="item">وجبة بركر لحم 6000<button class="add" onclick="add('وجبة بركر لحم',6000)">+</button></div>
+<div class="item">بركر لحم بالفطر 5000<button class="add" onclick="add('بركر لحم بالفطر',5000)">+</button></div>
+<div class="item">سبايسي بركر 5000<button class="add" onclick="add('سبايسي بركر',5000)">+</button></div>
+<div class="item">بركر هلا فود 6000<button class="add" onclick="add('بركر هلا فود',6000)">+</button></div>
+</div>
+
+<!-- سندويتشات -->
+<div id="sand" class="page"><button class="back" onclick="goHome()">رجوع</button>
+<div class="item">فيلادليفيا لحم 5000<button class="add" onclick="add('فيلادليفيا لحم',5000)">+</button></div>
+<div class="item">ميت بولنس 5000<button class="add" onclick="add('ميت بولنس',5000)">+</button></div>
+<div class="item">مكسيكانو 4500<button class="add" onclick="add('مكسيكانو',4500)">+</button></div>
+<div class="item">سوبريم 4500<button class="add" onclick="add('سوبريم',4500)">+</button></div>
+<div class="item">فاهيتا 4000<button class="add" onclick="add('فاهيتا',4000)">+</button></div>
+<div class="item">شيش طاووق 4000<button class="add" onclick="add('شيش طاووق',4000)">+</button></div>
+<div class="item">زنكر 4000<button class="add" onclick="add('زنكر',4000)">+</button></div>
+<div class="item">جكن بولنس 4000<button class="add" onclick="add('جكن بولنس',4000)">+</button></div>
+<div class="item">سكالوب 4000<button class="add" onclick="add('سكالوب',4000)">+</button></div>
+<div class="item">تويستر 4000<button class="add" onclick="add('تويستر',4000)">+</button></div>
+<div class="item">كرسبي 4000<button class="add" onclick="add('كرسبي',4000)">+</button></div>
+<div class="item">سجق 4000<button class="add" onclick="add('سجق',4000)">+</button></div>
+</div>
+
+<!-- بيتزا -->
+<div id="pizza" class="page"><button class="back" onclick="goHome()">رجوع</button>
+<div class="item">بيتزا لحم صغير 7000<button class="add" onclick="add('بيتزا لحم صغير',7000)">+</button></div>
+<div class="item">بيتزا لحم وسط 9000<button class="add" onclick="add('بيتزا لحم وسط',9000)">+</button></div>
+<div class="item">بيتزا لحم كبير 12000<button class="add" onclick="add('بيتزا لحم كبير',12000)">+</button></div>
+<div class="item">بيتزا دجاج صغير 6000<button class="add" onclick="add('بيتزا دجاج صغير',6000)">+</button></div>
+<div class="item">بيتزا دجاج وسط 8000<button class="add" onclick="add('بيتزا دجاج وسط',8000)">+</button></div>
+<div class="item">بيتزا دجاج كبير 10000<button class="add" onclick="add('بيتزا دجاج كبير',10000)">+</button></div>
+<div class="item">بيبروني صغير 6000<button class="add" onclick="add('بيبروني صغير',6000)">+</button></div>
+<div class="item">بيبروني وسط 8000<button class="add" onclick="add('بيبروني وسط',8000)">+</button></div>
+<div class="item">بيبروني كبير 10000<button class="add" onclick="add('بيبروني كبير',10000)">+</button></div>
+<div class="item">بيتزا سجق صغير 6000<button class="add" onclick="add('بيتزا سجق صغير',6000)">+</button></div>
+<div class="item">بيتزا سجق وسط 10000<button class="add" onclick="add('بيتزا سجق وسط',10000)">+</button></div>
+<div class="item">بيتزا سجق كبير 8000<button class="add" onclick="add('بيتزا سجق كبير',8000)">+</button></div>
+<div class="item">بيتزا باربيكيو صغير 6000<button class="add" onclick="add('بيتزا باربيكيو صغير',6000)">+</button></div>
+<div class="item">بيتزا باربيكيو وسط 8000<button class="add" onclick="add('بيتزا باربيكيو وسط',8000)">+</button></div>
+<div class="item">بيتزا باربيكيو كبير 10000<button class="add" onclick="add('بيتزا باربيكيو كبير',10000)">+</button></div>
+<div class="item">بيتزا مارغريتا صغير 5000<button class="add" onclick="add('بيتزا مارغريتا صغير',5000)">+</button></div>
+<div class="item">بيتزا مارغريتا وسط 7000<button class="add" onclick="add('بيتزا مارغريتا وسط',7000)">+</button></div>
+<div class="item">بيتزا مارغريتا كبير 9000<button class="add" onclick="add('بيتزا مارغريتا كبير',9000)">+</button></div>
+<div class="item">بيتزا خضار صغير 5000<button class="add" onclick="add('بيتزا خضار صغير',5000)">+</button></div>
+<div class="item">بيتزا خضار وسط 7000<button class="add" onclick="add('بيتزا خضار وسط',7000)">+</button></div>
+<div class="item">بيتزا خضار كبير 9000<button class="add" onclick="add('بيتزا خضار كبير',9000)">+</button></div>
+<div class="item">بيتزا هلا فود صغير 8000<button class="add" onclick="add('بيتزا هلا فود صغير',8000)">+</button></div>
+<div class="item">بيتزا هلا فود وسط 10000<button class="add" onclick="add('بيتزا هلا فود وسط',10000)">+</button></div>
+<div class="item">بيتزا هلا فود كبير 13000<button class="add" onclick="add('بيتزا هلا فود كبير',13000)">+</button></div>
+<div class="item">صاج ايطالي لحم 7000<button class="add" onclick="add('صاج ايطالي لحم',7000)">+</button></div>
+<div class="item">صاج ايطالي دجاج 6000<button class="add" onclick="add('صاج ايطالي دجاج',6000)">+</button></div>
+</div>
+
+<!-- لحم بعجين -->
+<div id="lahm" class="page"><button class="back" onclick="goHome()">رجوع</button>
+<div class="item">لحم بعجين وسط 2000<button class="add" onclick="add('لحم بعجين وسط',2000)">+</button></div>
+<div class="item">لحم بعجين وسط بالجبن 2500<button class="add" onclick="add('لحم بعجين وسط بالجبن',2500)">+</button></div>
+<div class="item">لحم بعجين كبير 3000<button class="add" onclick="add('لحم بعجين كبير',3000)">+</button></div>
+<div class="item">لحم بعجين كبير بالجبن 3500<button class="add" onclick="add('لحم بعجين كبير بالجبن',3500)">+</button></div>
+</div>
+
+<!-- المناقيش -->
+<div id="man" class="page"><button class="back" onclick="goHome()">رجوع</button>
+<div class="item">جبن 2500<button class="add" onclick="add('منقوشة جبن',2500)">+</button></div>
+<div class="item">زعتر 1500<button class="add" onclick="add('منقوشة زعتر',1500)">+</button></div>
+<div class="item">زعتر بالجبن 2000<button class="add" onclick="add('زعتر بالجبن',2000)">+</button></div>
+<div class="item">محمرة 1500<button class="add" onclick="add('محمرة',1500)">+</button></div>
+<div class="item">محمرة بالجبن 2000<button class="add" onclick="add('محمرة بالجبن',2000)">+</button></div>
+</div>
+
+<!-- اطباق -->
+<div id="plates" class="page"><button class="back" onclick="goHome()">رجوع</button>
+<div class="item">وجبة شيش طاووق 10000<button class="add" onclick="add('وجبة شيش طاووق',10000)">+</button></div>
+<div class="item">وجبة سوبريم 10000<button class="add" onclick="add('وجبة سوبريم',10000)">+</button></div>
+<div class="item">وجبة مكسيكانو 9000<button class="add" onclick="add('وجبة مكسيكانو',9000)">+</button></div>
+<div class="item">وجبة زنكر 9000<button class="add" onclick="add('وجبة زنكر',9000)">+</button></div>
+<div class="item">وجبة فاهيتا 8000<button class="add" onclick="add('وجبة فاهيتا',8000)">+</button></div>
+<div class="item">وجبة كرسبي 8000<button class="add" onclick="add('وجبة كرسبي',8000)">+</button></div>
+<div class="item">وجبة سكالوب 8000<button class="add" onclick="add('وجبة سكالوب',8000)">+</button></div>
+<div class="item">اجنحه بوفالو 6000<button class="add" onclick="add('اجنحه بوفالو',6000)">+</button></div>
+<div class="item">اجنحه هاني ماسترد 6000<button class="add" onclick="add('اجنحه هاني ماسترد',6000)">+</button></div>
+</div>
+
+<!-- كنتاكي -->
+<div id="kent" class="page"><button class="back" onclick="goHome()">رجوع</button>
+<div class="item">كنتاكي 3 قطع 6000<button class="add" onclick="add('كنتاكي 3 قطع',6000)">+</button></div>
+<div class="item">كنتاكي 5 قطع 10000<button class="add" onclick="add('كنتاكي 5 قطع',10000)">+</button></div>
+<div class="item">كنتاكي 10 قطع 18000<button class="add" onclick="add('كنتاكي 10 قطع',18000)">+</button></div>
+<div class="item">وجبة كنتاكي هلا فود 10000<button class="add" onclick="add('وجبة كنتاكي هلا فود',10000)">+</button></div>
+</div>
+
+<!-- ريزو -->
+<div id="rizo" class="page"><button class="back" onclick="goHome()">رجوع</button>
+<div class="item">ريزو شاورما دجاج 5000<button class="add" onclick="add('ريزو شاورما دجاج',5000)">+</button></div>
+<div class="item">ريزو شاورما بالجبن 6000<button class="add" onclick="add('ريزو شاورما بالجبن',6000)">+</button></div>
+<div class="item">ريزو ستربس 5000<button class="add" onclick="add('ريزو ستربس',5000)">+</button></div>
+<div class="item">ريزو ستربس بالجبن 6000<button class="add" onclick="add('ريزو ستربس بالجبن',6000)">+</button></div>
+<div class="item">ريزو لحم 7000<button class="add" onclick="add('ريزو لحم',7000)">+</button></div>
+<div class="item">ريزو لحم بالجبن 8000<button class="add" onclick="add('ريزو لحم بالجبن',8000)">+</button></div>
+<div class="item">ريزو هلافود 7000<button class="add" onclick="add('ريزو هلافود',7000)">+</button></div>
+</div>
+
+<!-- سلطات -->
+<div id="salad" class="page"><button class="back" onclick="goHome()">رجوع</button>
+<div class="item">سلطة سيزر 6000<button class="add" onclick="add('سلطة سيزر',6000)">+</button></div>
+<div class="item">سلطة فتوش 5000<button class="add" onclick="add('سلطة فتوش',5000)">+</button></div>
+<div class="item">سلطة يونانية 5000<button class="add" onclick="add('سلطة يونانية',5000)">+</button></div>
+<div class="item">سلطة تبولة 4000<button class="add" onclick="add('سلطة تبولة',4000)">+</button></div>
+<div class="item">سلطة غربية 4000<button class="add" onclick="add('سلطة غربية',4000)">+</button></div>
+<div class="item">سلطة ذرة 4000<button class="add" onclick="add('سلطة ذرة',4000)">+</button></div>
+<div class="item">سلطة شرقية 3500<button class="add" onclick="add('سلطة شرقية',3500)">+</button></div>
+<div class="item">سلطة هلافود 6000<button class="add" onclick="add('سلطة هلافود',6000)">+</button></div>
+</div>
+
+<!-- المقبلات -->
+<div id="apps" class="page"><button class="back" onclick="goHome()">رجوع</button>
+<div class="item">فنكر 1000<button class="add" onclick="add('فنكر',1000)">+</button></div>
+<div class="item">فنكر دبل 1500<button class="add" onclick="add('فنكر دبل',1500)">+</button></div>
+<div class="item">فنكر دبل بالجبن 2000<button class="add" onclick="add('فنكر دبل بالجبن',2000)">+</button></div>
+<div class="item">كومبير 5000<button class="add" onclick="add('كومبير',5000)">+</button></div>
+<div class="item">اصابع موزريلا 4000<button class="add" onclick="add('اصابع موزريلا',4000)">+</button></div>
+<div class="item">حلقات بصل 3000<button class="add" onclick="add('حلقات بصل',3000)">+</button></div>
+<div class="item">مقبلات صغير 2000<button class="add" onclick="add('مقبلات صغير',2000)">+</button></div>
+<div class="item">مقبلات وسط 3000<button class="add" onclick="add('مقبلات وسط',3000)">+</button></div>
+<div class="item">مقبلات كبير 4000<button class="add" onclick="add('مقبلات كبير',4000)">+</button></div>
+</div>
+
+<!-- الصوصات -->
+<div id="sauce" class="page"><button class="back" onclick="goHome()">رجوع</button>
+<div class="item">ثومية 250<button class="add" onclick="add('ثومية',250)">+</button></div>
+<div class="item">مايونيز 250<button class="add" onclick="add('مايونيز',250)">+</button></div>
+<div class="item">جبن 500<button class="add" onclick="add('جبن',500)">+</button></div>
+<div class="item">باربيكيو 500<button class="add" onclick="add('باربيكيو',500)">+</button></div>
+<div class="item">صوص هلافود 500<button class="add" onclick="add('صوص هلافود',500)">+</button></div>
+<div class="item">صوص سبايسي 500<button class="add" onclick="add('صوص سبايسي',500)">+</button></div>
+<div class="item">صوص هاني ماسترد 500<button class="add" onclick="add('صوص هاني ماسترد',500)">+</button></div>
+</div>
+
+<!-- مشروبات -->
+<div id="drink" class="page"><button class="back" onclick="goHome()">رجوع</button>
+<div class="item">ببسي 500<button class="add" onclick="add('ببسي',500)">+</button></div>
+<div class="item">كولا 500<button class="add" onclick="add('كولا',500)">+</button></div>
+<div class="item">بطل ببسي عائلي 1250<button class="add" onclick="add('بطل ببسي عائلي',1250)">+</button></div>
+<div class="item">لبن 500<button class="add" onclick="add('لبن',500)">+</button></div>
+<div class="item">ماء 250<button class="add" onclick="add('ماء',250)">+</button></div>
+</div>
+
+<!-- السلة -->
+<div id="cart" class="page"><button class="back" onclick="goHome()">رجوع</button>
+<div id="cartItems"></div>
+<p>المجموع: <span id="sub">0</span> د.ع</p>
+<p>التوصيل: 1500 د.ع</p>
+<h3>الإجمالي: <span id="total">0</span> د.ع</h3>
+</div>
+
+<div class="cart-btn" onclick="openCart()">🛒 عرض السلة</div>
+<a class="call-btn" href="tel:+9647838093559">📞 اتصال</a>
+
+<script>
+let cart=[];const delivery=1500;
+function openPage(id){document.getElementById('home').style.display='none';document.querySelectorAll('.page').forEach(p=>p.style.display='none');document.getElementById(id).style.display='block'}
+function goHome(){document.getElementById('home').style.display='grid';document.querySelectorAll('.page').forEach(p=>p.style.display='none')}
+function add(n,p){cart.push({n,p})}
+function openCart(){
+document.getElementById('home').style.display='none';
+document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+document.getElementById('cart').style.display='block';
+let s=0,h='';
+cart.forEach(i=>{s+=i.p;h+=`<div class="item">${i.n} - ${i.p} د.ع</div>`});
+document.getElementById('cartItems').innerHTML=h;
+document.getElementById('sub').textContent=s;
+document.getElementById('total').textContent=s+delivery;
+}
+</script>
+
+</body>
+</html>
